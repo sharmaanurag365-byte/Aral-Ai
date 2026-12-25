@@ -83,3 +83,36 @@ button {
 <br><br>
 
 <button onclick="askAI()">पूछें</button>
+<script>
+
+function askAI() {
+
+  let question = document.getElementById("question").value;
+
+  let chat = document.getElementById("chat");
+
+  if (question.trim() === "") {
+
+    alert("कृपया अपना सवाल लिखें");
+
+    return;
+
+  }
+
+  chat.innerHTML += "<p>आप: " + question + "</p>";
+
+  let answer = "नमस्ते! मैं ARAL AI हूँ। आपका सवाल मिल गया है। इंटरनेट AI सुविधा जोड़ने का काम अभी बाकी है।";
+
+  chat.innerHTML += "<p>ARAL AI: " + answer + "</p>";
+
+  let speech = new SpeechSynthesisUtterance(answer);
+
+  speech.lang = "hi-IN";
+
+  speechSynthesis.speak(speech);
+
+  document.getElementById("question").value = "";
+
+}
+
+</script>
